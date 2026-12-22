@@ -1,0 +1,176 @@
+brand_aliases:
+- Burger König
+- Grillhaus
+- Nordic Bite
+- Pasta Piazza
+- Urban Fry
+- Golden Bun
+- Fresh Bowl
+- Bistro Central
+dc_names:
+  DE:
+  - id: DC-DE-01
+    name: HAVI DC Duisburg
+  - id: DC-DE-02
+    name: HAVI DC München
+  IT:
+  - id: DC-IT-01
+    name: HAVI DC Milano
+  - id: DC-IT-02
+    name: HAVI DC Roma
+  PL:
+  - id: DC-PL-01
+    name: HAVI DC Warszawa
+  - id: DC-PL-02
+    name: HAVI DC Kraków
+  NL:
+  - id: DC-NL-01
+    name: HAVI DC Amersfoort
+  - id: DC-NL-02
+    name: HAVI DC Barendrecht
+  ES:
+  - id: DC-ES-01
+    name: HAVI DC Madrid
+  - id: DC-ES-02
+    name: HAVI DC Barcelona
+  SE:
+  - id: DC-SE-01
+    name: HAVI DC Stockholm
+  - id: DC-SE-02
+    name: HAVI DC Göteborg
+  UK:
+  - id: DC-UK-01
+    name: HAVI DC London
+  - id: DC-UK-02
+    name: HAVI DC Manchester
+products:
+- key: fries_regular
+  category: frozen
+  temp_zone: -18C
+  unit: case
+  pack_size: 4x2.5kg
+  names:
+    de: Pommes Frites Klassik
+    it: Patatine Fritte Classiche
+    pl: Frytki Klasyczne
+    nl: Friet Klassiek
+    es: Patatas Fritas Clásicas
+    sv: Pommes Frites Klassisk
+    en: Classic French Fries
+- key: beef_patty
+  category: frozen
+  temp_zone: -18C
+  unit: case
+  pack_size: 40x113g
+  names:
+    de: Rindfleisch-Patties
+    it: Hamburger di Manzo
+    pl: Kotlety Wołowe
+    nl: Rundvleesburgers
+    es: Hamburguesas de Vacuno
+    sv: Nötköttsburgare
+    en: Beef Patties
+- key: chicken_nuggets
+  category: frozen
+  temp_zone: -18C
+  unit: case
+  pack_size: 5x1kg
+  names:
+    de: Hähnchen-Nuggets
+    it: Crocchette di Pollo
+    pl: Nuggetsy z Kurczaka
+    nl: Kipnuggets
+    es: Nuggets de Pollo
+    sv: Kycklingnuggets
+    en: Chicken Nuggets
+- key: brioche_bun
+  category: dry
+  temp_zone: ambient
+  unit: carton
+  pack_size: 48 pcs
+  names:
+    de: Brioche Burger-Brötchen
+    it: Panini Brioche
+    pl: Bułki Brioche
+    nl: Brioche Broodjes
+    es: Panecillos Brioche
+    sv: Brioche Hamburgerbröd
+    en: Brioche Burger Buns
+- key: cheddar_slices
+  category: chilled
+  temp_zone: +4C
+  unit: case
+  pack_size: 8x1kg
+  names:
+    de: Cheddar-Scheiben
+    it: Fette di Cheddar
+    pl: Ser Cheddar Plastry
+    nl: Cheddar Plakken
+    es: Lonchas de Cheddar
+    sv: Cheddarskivor
+    en: Cheddar Cheese Slices
+- key: iceberg_lettuce
+  category: chilled
+  temp_zone: +4C
+  unit: case
+  pack_size: 6x500g
+  names:
+    de: Eisbergsalat geschnitten
+    it: Insalata Iceberg Tagliata
+    pl: Sałata Lodowa Krojona
+    nl: IJsbergsla Gesneden
+    es: Lechuga Iceberg Cortada
+    sv: Isbergssallad Skuren
+    en: Shredded Iceberg Lettuce
+- key: ketchup_sachets
+  category: dry
+  temp_zone: ambient
+  unit: carton
+  pack_size: 500x10ml
+  names:
+    de: Tomaten-Ketchup Beutel
+    it: Bustine di Ketchup
+    pl: Ketchup Saszetki
+    nl: Ketchup Zakjes
+    es: Sobres de Kétchup
+    sv: Ketchup Portionspåsar
+    en: Tomato Ketchup Sachets
+- key: frying_oil
+  category: dry
+  temp_zone: ambient
+  unit: case
+  pack_size: 2x10L
+  names:
+    de: Frittieröl High-Oleic
+    it: Olio per Frittura
+    pl: Olej do Smażenia
+    nl: Frituurolie
+    es: Aceite para Freír
+    sv: Friteringsolja
+    en: High-Oleic Frying Oil
+- key: paper_cups_500ml
+  category: packaging
+  temp_zone: ambient
+  unit: carton
+  pack_size: 1000 pcs
+  names:
+    de: Kaltgetränkebecher 500ml
+    it: Bicchieri Carta 500ml
+    pl: Kubki Papierowe 500ml
+    nl: Papieren Bekers 500ml
+    es: Vasos de Cartón 500ml
+    sv: Pappersmuggar 500ml
+    en: Cold Drink Paper Cups 500ml
+- key: napkins_recycled
+  category: non-food
+  temp_zone: ambient
+  unit: carton
+  pack_size: 4000 pcs
+  names:
+    de: Servietten Recycling
+    it: Tovaglioli Riciclati
+    pl: Serwetki Ekologiczne
+    nl: Servetten Gerecycled
+    es: Servilletas Recicladas
+    sv: Servetter Återvunna
+    en: Recycled Napkins

@@ -1,0 +1,7 @@
+# Approved FAQ content for DE (REQ-INFO-03). Empty of active entries by default.
+market_code: "DE"
+entries:
+  - id: "EXAMPLE_HOURS"
+    question_patterns: ["example only"]
+    answer: "EXAMPLE ONLY — replace with approved market FAQ content."
+    example_only: true

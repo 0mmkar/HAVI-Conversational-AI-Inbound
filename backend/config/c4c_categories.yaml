@@ -1,0 +1,112 @@
+# PROVISIONAL C4C Service / Incident / Cause Category Catalogue (REQ-DATA-07)
+# Marked provisional until official SAP C4C catalogue is supplied by HAVI.
+provisional: true
+
+fallback:
+  service_category: "CS_GENERAL"
+  incident_category: "INC_UNCLASSIFIED"
+  cause_category: "CAUSE_REVIEW_REQUIRED"
+
+service_categories:
+  - code: "CS_ORDER_MGMT"
+    display_name:
+      de: "Auftragsverwaltung"
+      it: "Gestione Ordini"
+      pl: "Zarządzanie Zamówieniami"
+      nl: "Orderbeheer"
+      es: "Gestión de Pedidos"
+      sv: "Orderhantering"
+  - code: "CS_DELIVERY"
+    display_name:
+      de: "Lieferung & Transport"
+      it: "Consegna e Trasporto"
+      pl: "Dostawa i Transport"
+      nl: "Levering & Transport"
+      es: "Entrega y Transporte"
+      sv: "Leverans & Transport"
+  - code: "CS_CLAIMS"
+    display_name:
+      de: "Reklamationen"
+      it: "Reclami"
+      pl: "Reklamacje"
+      nl: "Klachten & Claims"
+      es: "Reclamaciones"
+      sv: "Reklamationer"
+  - code: "CS_QUALITY_SAFETY"
+    display_name:
+      de: "Qualität & Lebensmittelsicherheit"
+      it: "Qualità e Sicurezza Alimentare"
+      pl: "Jakość i Bezpieczeństwo Żywności"
+      nl: "Kwaliteit & Voedselveiligheid"
+      es: "Calidad y Seguridad Alimentaria"
+      sv: "Kvalitet & Livsmedelssäkerhet"
+  - code: "CS_MASTER_DATA"
+    display_name:
+      de: "Stammdaten"
+      it: "Dati Anagrafici"
+      pl: "Dane Podstawowe"
+      nl: "Stamgegevens"
+      es: "Datos Maestros"
+      sv: "Grunddata"
+  - code: "CS_FINANCE"
+    display_name:
+      de: "Finanzen & Abrechnung"
+      it: "Finanza e Fatturazione"
+      pl: "Finanse i Rozliczenia"
+      nl: "Financiën & Facturatie"
+      es: "Finanzas y Facturación"
+      sv: "Ekonomi & Fakturering"
+  - code: "CS_GENERAL"
+    display_name:
+      de: "Allgemeiner Kundenservice"
+      it: "Servizio Clienti Generale"
+      pl: "Ogólna Obsługa Klienta"
+      nl: "Algemene Klantenservice"
+      es: "Atención al Cliente General"
+      sv: "Allmän Kundservice"
+
+incident_categories:
+  - code: "INC_ORDER_CHANGE"
+    display_name: {de: "Auftragsänderung", it: "Modifica Ordine", pl: "Zmiana Zamówienia", nl: "Orderwijziging", es: "Cambio de Pedido", sv: "Orderändring"}
+  - code: "INC_ORDER_CANCEL"
+    display_name: {de: "Stornierungsanfrage", it: "Richiesta Cancellazione", pl: "Anulowanie Zamówienia", nl: "Annuleringsverzoek", es: "Cancelación de Pedido", sv: "Avbeställning"}
+  - code: "INC_MISSING_ITEM"
+    display_name: {de: "Fehlmenge", it: "Articolo Mancante", pl: "Brakujący Produkt", nl: "Ontbrekend Artikel", es: "Artículo Faltante", sv: "Saknad Vara"}
+  - code: "INC_DISCREPANCY"
+    display_name: {de: "Lieferabweichung", it: "Discrepanza Consegna", pl: "Rozbieżność Dostawy", nl: "Leveringsafwijking", es: "Discrepancia de Entrega", sv: "Leveransavvikelse"}
+  - code: "INC_LATE_DELIVERY"
+    display_name: {de: "Verspätete / Ausstehende Lieferung", it: "Consegna in Ritardo", pl: "Opóźniona Dostawa", nl: "Vertraagde Levering", es: "Entrega Retrasada", sv: "Försenad Leverans"}
+  - code: "INC_MASTER_DATA"
+    display_name: {de: "Stammdatenänderung", it: "Modifica Anagrafica", pl: "Zmiana Danych", nl: "Wijziging Stamgegevens", es: "Cambio Datos Maestros", sv: "Ändring av Grunddata"}
+  - code: "INC_INFO_QUERY"
+    display_name: {de: "Informationsanfrage", it: "Richiesta Informazioni", pl: "Zapytanie Informacyjne", nl: "Informatieverzoek", es: "Consulta de Información", sv: "Informationsförfrågan"}
+  - code: "INC_BILLING"
+    display_name: {de: "Rechnungsanfrage", it: "Richiesta Fatturazione", pl: "Zapytanie o Fakturę", nl: "Factuurvraag", es: "Consulta de Facturación", sv: "Fakturafråga"}
+  - code: "INC_FOOD_SAFETY"
+    display_name: {de: "Qualität / Lebensmittelsicherheit", it: "Qualità / Sicurezza Alimentare", pl: "Jakość / Bezpieczeństwo", nl: "Kwaliteit / Voedselveiligheid", es: "Calidad / Seguridad", sv: "Kvalitet / Livsmedelssäkerhet"}
+  - code: "INC_COMPLAINT"
+    display_name: {de: "Beschwerde / Streitfall", it: "Reclamo / Controversia", pl: "Skarga / Spór", nl: "Klacht / Geschil", es: "Queja / Disputa", sv: "Klagomål / Tvist"}
+  - code: "INC_URGENT"
+    display_name: {de: "Dringender Notfall", it: "Emergenza Urgente", pl: "Pilne Zgłoszenie", nl: "Dringend Probleem", es: "Urgencia", sv: "Brådskande Ärende"}
+  - code: "INC_HUMAN_HANDOVER"
+    display_name: {de: "Übergabe an Mitarbeiter", it: "Trasferimento Operatore", pl: "Przekazanie do Konsultanta", nl: "Doorverbinden Medewerker", es: "Transferencia a Agente", sv: "Koppla till Handläggare"}
+  - code: "INC_UNCLASSIFIED"
+    display_name: {de: "Nicht klassifiziert", it: "Non Classificato", pl: "Niesklasyfikowane", nl: "Niet Geclassificeerd", es: "No Clasificado", sv: "Oklassificerad"}
+
+cause_categories:
+  - code: "CAUSE_CUSTOMER_REQ"
+    display_name: {de: "Kundenwunsch", it: "Richiesta Cliente", pl: "Prośba Klienta", nl: "Klantverzoek", es: "Solicitud del Cliente", sv: "Kundförfrågan"}
+  - code: "CAUSE_SHORT_PICK"
+    display_name: {de: "Kommissionierfehler", it: "Errore Prelievo", pl: "Błąd Kompletacji", nl: "Pickfout", es: "Error de Preparación", sv: "Plockfel"}
+  - code: "CAUSE_WRONG_ITEM"
+    display_name: {de: "Falscher Artikel", it: "Articolo Errato", pl: "Zły Produkt", nl: "Verkeerd Artikel", es: "Artículo Incorrecto", sv: "Fel Vara"}
+  - code: "CAUSE_DAMAGED"
+    display_name: {de: "Beschädigte Ware", it: "Merce Danneggiata", pl: "Uszkodzony Towar", nl: "Beschadigde Goederen", es: "Mercancía Dañada", sv: "Skadad Vara"}
+  - code: "CAUSE_TRANSPORT_DELAY"
+    display_name: {de: "Transportverzögerung", it: "Ritardo Trasporto", pl: "Opóźnienie Transportu", nl: "Transportvertraging", es: "Retraso de Transporte", sv: "Transportförsening"}
+  - code: "CAUSE_TEMP_DEVIATION"
+    display_name: {de: "Temperaturabweichung", it: "Deviazione Temperatura", pl: "Odchylenie Temperatury", nl: "Temperatuurafwijking", es: "Desviación de Temperatura", sv: "Temperaturavvikelse"}
+  - code: "CAUSE_ABANDONED"
+    display_name: {de: "Gespräch abgebrochen", it: "Chiamata Interrotta", pl: "Rozmowa Przerwana", nl: "Gesprek Afgebroken", es: "Llamada Abandonada", sv: "Avbrutet Samtal"}
+  - code: "CAUSE_REVIEW_REQUIRED"
+    display_name: {de: "Prüfung durch CS erforderlich", it: "Verifica CS Richiesta", pl: "Wymaga Weryfikacji CS", nl: "CS Beoordeling Vereist", es: "Requiere Revisión CS", sv: "Kräver Granskning av CS"}

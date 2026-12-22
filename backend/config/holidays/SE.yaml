@@ -1,0 +1,13 @@
+market_code: "SE"
+holidays:
+  - { date: "2026-12-25", name: "Juldagen" }
+  - { date: "2026-12-26", name: "Annandag jul" }
+  - { date: "2027-01-01", name: "Nyårsdagen" }
+  - { date: "2027-01-06", name: "Trettondedag jul" }
+  - { date: "2027-03-26", name: "Långfredagen" }
+  - { date: "2027-03-29", name: "Annandag påsk" }
+  - { date: "2027-05-01", name: "Första maj" }
+  - { date: "2027-05-06", name: "Kristi himmelsfärdsdag" }
+  - { date: "2027-06-06", name: "Sveriges nationaldag" }
+  - { date: "2027-06-26", name: "Midsommardagen" }
+  - { date: "2027-12-25", name: "Juldagen" }

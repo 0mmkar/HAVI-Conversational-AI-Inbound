@@ -1,0 +1,15 @@
+# Configurable volumes and fixed seed for reproducible mock data generation (REQ-DATA-01)
+random_seed: 42
+customers_per_market: 150
+products_count: 60
+orders_per_customer_past: 4
+orders_per_customer_future: 2
+initial_srs_per_market: 25
+markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK

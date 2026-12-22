@@ -1,0 +1,14 @@
+market_code: "PL"
+holidays:
+  - { date: "2026-12-25", name: "Boże Narodzenie" }
+  - { date: "2026-12-26", name: "Drugi dzień Świąt" }
+  - { date: "2027-01-01", name: "Nowy Rok" }
+  - { date: "2027-01-06", name: "Święto Trzech Króli" }
+  - { date: "2027-03-29", name: "Poniedziałek Wielkanocny" }
+  - { date: "2027-05-01", name: "Święto Pracy" }
+  - { date: "2027-05-03", name: "Święto Konstytucji 3 Maja" }
+  - { date: "2027-05-27", name: "Boże Ciało" }
+  - { date: "2027-08-15", name: "Wniebowzięcie NMP" }
+  - { date: "2027-11-01", name: "Wszystkich Świętych" }
+  - { date: "2027-11-11", name: "Święto Niepodległości" }
+  - { date: "2027-12-25", name: "Boże Narodzenie" }

@@ -1,0 +1,899 @@
+provisional: true
+intents:
+- id: ORDER_CHANGE
+  display_name:
+    de: Auftragsänderung
+    it: Modifica Ordine
+    pl: Zmiana Zamówienia
+    nl: Orderwijziging
+    es: Cambio de Pedido
+    sv: Orderändring
+    en: Order Change
+  description: Caller wants to add or reduce item quantity, add or remove an item,
+    or change a delivery date on an existing order. Agent records only.
+  example_utterances:
+    de:
+    - Ich möchte meine Bestellung für morgen ändern
+    - Bitte zwei Kisten Pommes hinzufügen
+    it:
+    - Vorrei modificare il mio ordine di domani
+    - Aggiungi due cartoni di patatine
+    pl:
+    - Chciałbym zmienić moje zamówienie na jutro
+    - Proszę dodać dwa kartony frytek
+    nl:
+    - Ik wil mijn bestelling voor morgen wijzigen
+    - Voeg twee dozen friet toe
+    es:
+    - Quiero cambiar mi pedido de mañana
+    - Añade dos cajas de patatas
+    sv:
+    - Jag vill ändra min beställning för imorgon
+    - Lägg till två lådor pommes
+  handling_type: CAPTURE
+  required_slots:
+  - name: delivery_date
+    type: date
+    validation_source: route_plan
+    clarification_question:
+      de: Für welches Lieferdatum möchten Sie die Bestellung ändern?
+      it: Per quale data di consegna desidera modificare l'ordine?
+      pl: Na jaką datę dostawy chce Pan/Pani zmienić zamówienie?
+      nl: Voor welke leverdatum wilt u de bestelling wijzigen?
+      es: ¿Para qué fecha de entrega desea cambiar el pedido?
+      sv: För vilket leveransdatum vill du ändra beställningen?
+      en: Which delivery date does this relate to?
+  - name: change_type
+    type: enum
+    enum_values:
+    - add_item
+    - remove_item
+    - increase_qty
+    - decrease_qty
+    - change_date
+    validation_source: none
+    clarification_question:
+      de: Welche Art von Änderung wünschen Sie (Artikel hinzufügen, entfernen oder
+        Menge ändern)?
+      it: Che tipo di modifica desidera (aggiungere, rimuovere o cambiare quantità)?
+      pl: Jakiej zmiany Pan/Pani potrzebuje (dodać, usunąć czy zmienić ilość)?
+      nl: Welk type wijziging wenst u (artikel toevoegen, verwijderen of aantal wijzigen)?
+      es: ¿Qué tipo de cambio necesita (añadir, quitar o cambiar cantidad)?
+      sv: Vilken typ av ändring vill du göra (lägga till, ta bort eller ändra antal)?
+      en: What type of change would you like (add item, remove item, or change quantity)?
+  - name: items
+    type: items
+    validation_source: assortment
+    allow_unlisted_if_confirmed: true
+    clarification_question:
+      de: Welche Artikel und Mengen betrifft die Änderung?
+      it: Quali articoli e quantità sono interessati dalla modifica?
+      pl: Jakich produktów i ilości dotyczy zmiana?
+      nl: Om welke artikelen en aantallen gaat het?
+      es: ¿Qué artículos y cantidades desea modificar?
+      sv: Vilka artiklar och antal gäller ändringen?
+      en: Which items and quantities are affected?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_ORDER_MGMT
+    incident_category: INC_ORDER_CHANGE
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: ORDER_CANCELLATION
+  display_name:
+    de: Auftragsstornierung (TBC)
+    it: Cancellazione Ordine (TBC)
+    pl: Anulowanie Zamówienia (TBC)
+    nl: Orderannulering (TBC)
+    es: Cancelación de Pedido (TBC)
+    sv: Orderavbeställning (TBC)
+    en: Order Cancellation
+  description: Caller wants to cancel an entire order. Capture only (TBC).
+  example_utterances:
+    de:
+    - Ich möchte meine Bestellung stornieren
+    it:
+    - Vorrei cancellare il mio ordine
+    pl:
+    - Chcę anulować zamówienie
+    nl:
+    - Ik wil mijn bestelling annuleren
+    es:
+    - Quiero cancelar mi pedido
+    sv:
+    - Jag vill avboka min beställning
+  handling_type: CAPTURE
+  required_slots:
+  - name: delivery_date
+    type: date
+    validation_source: route_plan
+    clarification_question:
+      de: Für welches Lieferdatum soll die Bestellung storniert werden?
+      it: Per quale data di consegna desidera cancellare l'ordine?
+      pl: Na jaką datę dostawy ma zostać anulowane zamówienie?
+      nl: Voor welke leverdatum moet de bestelling geannuleerd worden?
+      es: ¿Para qué fecha de entrega desea cancelar el pedido?
+      sv: För vilket leveransdatum ska beställningen avbokas?
+      en: Which delivery date does this relate to?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_ORDER_MGMT
+    incident_category: INC_ORDER_CANCEL
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: MISSING_ITEM_CLAIM
+  display_name:
+    de: Fehlmenge / Reklamation
+    it: Articolo Mancante
+    pl: Brakujący Produkt
+    nl: Ontbrekend Artikel
+    es: Artículo Faltante
+    sv: Saknad Vara
+    en: Missing Item Claim
+  description: Caller reports missing items or short delivery from a received order.
+  example_utterances:
+    de:
+    - Bei meiner Lieferung heute fehlten zwei Kisten Pommes
+    it:
+    - Nella consegna di oggi mancavano due cartoni di patatine
+    pl:
+    - W dzisiejszej dostawie brakowało dwóch kartonów frytek
+    nl:
+    - Bij de levering van vandaag ontbraken twee dozen friet
+    es:
+    - En la entrega de hoy faltaban dos cajas de patatas
+    sv:
+    - I dagens leverans saknades två lådor pommes
+  handling_type: CAPTURE
+  required_slots:
+  - name: delivery_date
+    type: date
+    validation_source: route_plan
+    clarification_question:
+      de: An welchem Lieferdatum hat der Artikel gefehlt?
+      it: In quale data di consegna mancava l'articolo?
+      pl: W jakiej dacie dostawy brakowało produktu?
+      nl: Op welke leverdatum ontbrak het artikel?
+      es: ¿En qué fecha de entrega faltó el artículo?
+      sv: Vilket leveransdatum saknades varan?
+      en: Which delivery date does this relate to?
+  - name: items
+    type: items
+    validation_source: assortment
+    allow_unlisted_if_confirmed: true
+    clarification_question:
+      de: Welche Artikel und wie viele Einheiten haben gefehlt?
+      it: Quali articoli e quante unità mancavano?
+      pl: Jakich produktów i ilu sztuk brakowało?
+      nl: Welke artikelen en hoeveel eenheden ontbraken?
+      es: ¿Qué artículos y cuántas unidades faltaron?
+      sv: Vilka artiklar och hur många enheter saknades?
+      en: Which items and quantities are affected?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_CLAIMS
+    incident_category: INC_MISSING_ITEM
+    cause_category: CAUSE_SHORT_PICK
+  routing_queue: CLAIMS_QUALITY
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: DELIVERY_DISCREPANCY_CLAIM
+  display_name:
+    de: Lieferabweichung
+    it: Discrepanza Consegna
+    pl: Rozbieżność Dostawy
+    nl: Leveringsafwijking
+    es: Discrepancia de Entrega
+    sv: Leveransavvikelse
+    en: Delivery Discrepancy Claim
+  description: Caller reports wrong item, wrong quantity, damaged goods, damaged packaging,
+    or duplicate delivery.
+  example_utterances:
+    de:
+    - Wir haben den falschen Artikel erhalten
+    - Die Verpackung war beschädigt
+    it:
+    - Abbiamo ricevuto l'articolo sbagliato
+    - L'imballaggio era danneggiato
+    pl:
+    - Otrzymaliśmy zły produkt
+    - Opakowanie było uszkodzone
+    nl:
+    - We hebben het verkeerde artikel ontvangen
+    - De verpakking was beschadigd
+    es:
+    - Recibimos el artículo equivocado
+    - El embalaje estaba dañado
+    sv:
+    - Vi fick fel vara
+    - Förpackningen var skadad
+  handling_type: CAPTURE
+  required_slots:
+  - name: discrepancy_type
+    type: enum
+    enum_values:
+    - wrong_item
+    - wrong_quantity
+    - damaged_goods
+    - damaged_packaging
+    - duplicate_delivery
+    validation_source: none
+    clarification_question:
+      de: Was genau ist bei der Lieferung falsch gelaufen (falscher Artikel, falsche
+        Menge, beschädigte Ware oder doppelte Lieferung)?
+      it: Cosa è andato storto esattamente (articolo errato, quantità errata, merce
+        danneggiata o consegna doppia)?
+      pl: Co dokładnie było nie tak z dostawą (zły produkt, zła ilość, uszkodzony
+        towar czy podwójna dostawa)?
+      nl: Wat ging er precies mis (verkeerd artikel, verkeerd aantal, beschadigde
+        goederen of dubbele levering)?
+      es: ¿Qué ocurrió exactamente (artículo incorrecto, cantidad incorrecta, mercancía
+        dañada o entrega duplicada)?
+      sv: Vad var fel med leveransen (fel vara, fel antal, skadad vara eller dubbel
+        leverans)?
+      en: What exactly went wrong with the delivery (wrong item, wrong quantity, damaged
+        goods, or duplicate delivery)?
+  - name: delivery_date
+    type: date
+    validation_source: route_plan
+    clarification_question:
+      de: Welches Lieferdatum betrifft das?
+      it: A quale data di consegna si riferisce?
+      pl: Jakiej daty dostawy to dotyczy?
+      nl: Welke leverdatum betreft dit?
+      es: ¿A qué fecha de entrega corresponde?
+      sv: Vilket leveransdatum gäller det?
+      en: Which delivery date does this relate to?
+  - name: items
+    type: items
+    validation_source: assortment
+    allow_unlisted_if_confirmed: true
+    clarification_question:
+      de: Welche Artikel und Mengen sind betroffen?
+      it: Quali articoli e quantità sono interessati?
+      pl: Jakich produktów i ilości to dotyczy?
+      nl: Om welke artikelen en aantallen gaat het?
+      es: ¿Qué artículos y cantidades están afectados?
+      sv: Vilka artiklar och antal gäller det?
+      en: Which items and quantities are affected?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_CLAIMS
+    incident_category: INC_DISCREPANCY
+    cause_category: CAUSE_WRONG_ITEM
+    refinements:
+    - slot: discrepancy_type
+      equals: damaged_goods
+      cause_category: CAUSE_DAMAGED
+    - slot: discrepancy_type
+      equals: damaged_packaging
+      cause_category: CAUSE_DAMAGED
+  routing_queue: CLAIMS_QUALITY
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: DELIVERY_NOT_ARRIVED
+  display_name:
+    de: Lieferung nicht eingetroffen
+    it: Consegna non Arrivata
+    pl: Dostawa nie Dotarła
+    nl: Levering niet Aangekomen
+    es: Entrega no Llegada
+    sv: Leverans har inte Kommit
+    en: Delivery Not Arrived
+  description: Caller asks where their delivery is today or reports a late/missing
+    delivery.
+  example_utterances:
+    de:
+    - Wo bleibt mein LKW heute?
+    - Unsere Lieferung ist noch nicht da
+    it:
+    - Dov'è il nostro camion oggi?
+    - La consegna non è ancora arrivata
+    pl:
+    - Gdzie jest nasza dostawa dzisiaj?
+    - Ciężarówka jeszcze nie przyjechała
+    nl:
+    - Waar blijft onze levering vandaag?
+    - De vrachtwagen is er nog niet
+    es:
+    - ¿Dónde está nuestro camión hoy?
+    - El pedido aún no ha llegado
+    sv:
+    - Var är vår leverans idag?
+    - Lastbilen har inte kommit än
+  handling_type: CAPTURE
+  required_slots:
+  - name: delivery_date
+    type: date
+    validation_source: route_plan
+    clarification_question:
+      de: Für welches Datum erwarten Sie die Lieferung?
+      it: Per quale data aspettava la consegna?
+      pl: Na jaką datę oczekiwał Pan/Pani dostawy?
+      nl: Voor welke datum verwachtte u de levering?
+      es: ¿Para qué fecha esperaba la entrega?
+      sv: Vilket datum väntade ni leveransen?
+      en: Which delivery date does this relate to?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_DELIVERY
+    incident_category: INC_LATE_DELIVERY
+    cause_category: CAUSE_TRANSPORT_DELAY
+  routing_queue: TRANSPORT_DISPATCH
+  urgency_rules:
+    keywords:
+      de:
+      - sofort
+      - dringend
+      - öffnen gleich
+      - keine ware
+      it:
+      - subito
+      - urgente
+      - apriamo tra poco
+      pl:
+      - natychmiast
+      - pilne
+      - zaraz otwieramy
+      nl:
+      - meteen
+      - dringend
+      - gaan zo open
+      es:
+      - urgente
+      - inmediato
+      - abrimos pronto
+      sv:
+      - akut
+      - bråttom
+      - öppnar snart
+      en:
+      - urgent
+      - immediately
+      - emergency
+      - opening soon
+      - out of stock
+    hours_before_opening_threshold: 2
+    priority: URGENT
+    triggers_handover: true
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: MASTER_DATA_CHANGE_REQUEST
+  display_name:
+    de: Stammdatenänderung
+    it: Modifica Dati Anagrafici
+    pl: Zmiana Danych Podstawowych
+    nl: Wijziging Stamgegevens
+    es: Cambio de Datos Maestros
+    sv: Ändring av Grunddata
+    en: Master Data Change Request
+  description: Caller wants to update receiving hours, delivery/unloading instructions,
+    contact details, or address.
+  example_utterances:
+    de:
+    - Unsere Anlieferzeiten haben sich geändert
+    - Neue Telefonnummer hinterlegen
+    it:
+    - I nostri orari di ricezione sono cambiati
+    pl:
+    - Zmieniły się godziny przyjęcia towaru
+    nl:
+    - Onze lostijden zijn gewijzigd
+    es:
+    - Han cambiado nuestros horarios de recepción
+    sv:
+    - Våra mottagningstider har ändrats
+  handling_type: ROUTE
+  required_slots:
+  - name: requested_change
+    type: string
+    validation_source: none
+    clarification_question:
+      de: Welche Stammdaten oder Anlieferhinweise sollen geändert werden?
+      it: Quali dati anagrafici o istruzioni di consegna devono essere modificati?
+      pl: Jakie dane lub instrukcje dostawy należy zmienić?
+      nl: Welke stamgegevens of losinstructies moeten worden gewijzigd?
+      es: ¿Qué datos o instrucciones de entrega deben modificarse?
+      sv: Vilka grunddata eller leveransinstruktioner ska ändras?
+      en: Which master data or delivery instructions should be updated?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_MASTER_DATA
+    incident_category: INC_MASTER_DATA
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: MASTER_DATA
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: NEXT_DELIVERY_INFO
+  display_name:
+    de: Nächste geplante Lieferung
+    it: Prossima Consegna Pianificata
+    pl: Następna Planowana Dostawa
+    nl: Volgende Geplande Levering
+    es: Próxima Entrega Planificada
+    sv: Nästa Planerade Leverans
+    en: Next Delivery Info
+  description: Caller asks when their next planned delivery is scheduled.
+  example_utterances:
+    de:
+    - Wann ist meine nächste Lieferung geplant?
+    it:
+    - Quando è prevista la prossima consegna?
+    pl:
+    - Kiedy jest nasza następna planowana dostawa?
+    nl:
+    - Wanneer is mijn volgende geplande levering?
+    es:
+    - ¿Cuándo es nuestra próxima entrega planificada?
+    sv:
+    - När är vår nästa planerade leverans?
+  handling_type: INFO
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_DELIVERY
+    incident_category: INC_INFO_QUERY
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: ASSORTMENT_INFO
+  display_name:
+    de: Sortimentsauskunft
+    it: Informazioni Assortimento
+    pl: Informacja o Asortymencie
+    nl: Assortimentsinformatie
+    es: Información de Surtido
+    sv: Sortimentsinformation
+    en: Assortment Info
+  description: Caller asks whether a specific product is in their restaurant's assortment.
+  example_utterances:
+    de:
+    - Kann ich Hähnchen-Nuggets bestellen?
+    - Ist dieser Artikel in unserem Sortiment?
+    it:
+    - Posso ordinare le crocchette di pollo?
+    pl:
+    - Czy mogę zamówić nuggetsy z kurczaka?
+    nl:
+    - Kan ik kipnuggets bestellen?
+    es:
+    - ¿Puedo pedir nuggets de pollo?
+    sv:
+    - Kan jag beställa kycklingnuggets?
+  handling_type: INFO
+  required_slots:
+  - name: items
+    type: items
+    validation_source: assortment
+    clarification_question:
+      de: Welchen Artikel möchten Sie im Sortiment prüfen?
+      it: Quale articolo desidera verificare nell'assortimento?
+      pl: Jaki produkt chce Pan/Pani sprawdzić w asortymencie?
+      nl: Welk artikel wilt u in uw assortiment controleren?
+      es: ¿Qué artículo desea consultar en su surtido?
+      sv: Vilken artikel vill du kontrollera i sortimentet?
+      en: Which items and quantities are affected?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_ORDER_MGMT
+    incident_category: INC_INFO_QUERY
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: ORDER_STATUS_INFO
+  display_name:
+    de: Auftragsstatus (Deaktiviert bis Freigabe)
+    it: Stato Ordine (Disabilitato)
+    pl: Status Zamówienia (Wyłączone)
+    nl: Orderstatus (Uitgeschakeld)
+    es: Estado del Pedido (Desactivado)
+    sv: Orderstatus (Inaktiverad)
+    en: Order Status Info
+  description: Caller asks about the contents or status of a specific sales order.
+  example_utterances:
+    de:
+    - Was steht in meiner Bestellung für Freitag?
+    it:
+    - Cosa c'è nel mio ordine di venerdì?
+    pl:
+    - Co jest w moim zamówieniu na piątek?
+    nl:
+    - Wat staat er in mijn bestelling voor vrijdag?
+    es:
+    - ¿Qué hay en mi pedido del viernes?
+    sv:
+    - Vad finns i min beställning för fredag?
+  handling_type: INFO
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_ORDER_MGMT
+    incident_category: INC_INFO_QUERY
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets: []
+- id: BILLING_ENQUIRY
+  display_name:
+    de: Rechnungs- / Zahlungsanfrage
+    it: Richiesta Fatturazione
+    pl: Zapytanie o Fakturę
+    nl: Factuurvraag
+    es: Consulta de Facturación
+    sv: Fakturafråga
+    en: Billing Enquiry
+  description: Caller asks about an invoice, credit note, or payment. Disputes are
+    sensitive.
+  example_utterances:
+    de:
+    - Ich habe eine Frage zu meiner Rechnung
+    it:
+    - Ho una domanda sulla fattura
+    pl:
+    - Mam pytanie dotyczące faktury
+    nl:
+    - Ik heb een vraag over mijn factuur
+    es:
+    - Tengo una consulta sobre mi factura
+    sv:
+    - Jag har en fråga om min faktura
+  handling_type: ROUTE
+  required_slots:
+  - name: invoice_reference
+    type: string
+    validation_source: none
+    clarification_question:
+      de: Um welche Rechnungsnummer oder welchen Zeitraum geht es?
+      it: Qual è il numero di fattura o il periodo?
+      pl: Jakiego numeru faktury lub okresu dotyczy pytanie?
+      nl: Om welk factuurnummer of welke periode gaat het?
+      es: ¿De qué número de factura o período se trata?
+      sv: Vilket fakturanummer eller vilken period gäller frågan?
+      en: Which invoice number or billing period is this about?
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_FINANCE
+    incident_category: INC_BILLING
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: FINANCE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: EXISTING_REQUEST_STATUS
+  display_name:
+    de: Status bestehendes Ticket (TBC)
+    it: Stato Richiesta Esistente (TBC)
+    pl: Status Zgłoszenia (TBC)
+    nl: Status Bestaande Melding (TBC)
+    es: Estado de Solicitud (TBC)
+    sv: Status på Ärende (TBC)
+    en: Existing Request Status
+  description: Caller asks for the status of an open Service Request (TBC).
+  example_utterances:
+    de:
+    - Wie ist der Status meines offenen Tickets?
+    it:
+    - Qual è lo stato della mia richiesta aperta?
+    pl:
+    - Jaki jest status mojego otwartego zgłoszenia?
+    nl:
+    - Wat is de status van mijn openstaande melding?
+    es:
+    - ¿Cuál es el estado de mi solicitud abierta?
+    sv:
+    - Vad är statusen på mitt öppna ärende?
+  handling_type: INFO
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_GENERAL
+    incident_category: INC_INFO_QUERY
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: QUALITY_FOOD_SAFETY
+  display_name:
+    de: Qualität & Lebensmittelsicherheit
+    it: Qualità e Sicurezza Alimentare
+    pl: Jakość i Bezpieczeństwo Żywności
+    nl: Kwaliteit & Voedselveiligheid
+    es: Calidad y Seguridad Alimentaria
+    sv: Kvalitet & Livsmedelssäkerhet
+    en: Quality Food Safety
+  description: Cold chain break, temperature deviation, contamination, expired products,
+    recall questions. Always human path, never give instructions.
+  example_utterances:
+    de:
+    - Die Kühlkette wurde unterbrochen
+    - Das Fleisch riecht verdorben
+    - Gibt es einen Rückruf?
+    it:
+    - La catena del freddo si è interrotta
+    - Prodotto contaminato
+    pl:
+    - Przerwany łańcuch chłodniczy
+    - Produkt przeterminowany lub skażony
+    nl:
+    - De koelketen is onderbroken
+    - Product lijkt bedorven
+    es:
+    - Se rompió la cadena de frío
+    - Producto contaminado
+    sv:
+    - Kylkedjan har brutits
+    - Produkten verkar skämd
+  handling_type: HUMAN
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_QUALITY_SAFETY
+    incident_category: INC_FOOD_SAFETY
+    cause_category: CAUSE_TEMP_DEVIATION
+  routing_queue: CLAIMS_QUALITY
+  urgency_rules:
+    priority: URGENT
+    triggers_handover: true
+  sensitivity: true
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: COMPLAINT_DISPUTE
+  display_name:
+    de: Beschwerde / Streitfall
+    it: Reclamo / Controversia
+    pl: Skarga / Spór
+    nl: Klacht / Geschil
+    es: Queja / Disputa
+    sv: Klagomål / Tvist
+    en: Complaint Dispute
+  description: Formal complaint, legal/privacy mention, or billing/delivery dispute.
+  example_utterances:
+    de:
+    - Ich möchte eine formelle Beschwerde einreichen
+    - Das ist unakzeptabel, ich schalte meinen Anwalt ein
+    it:
+    - Voglio fare un reclamo formale
+    pl:
+    - Chcę złożyć oficjalną skargę
+    nl:
+    - Ik wil een officiële klacht indienen
+    es:
+    - Quiero presentar una queja formal
+    sv:
+    - Jag vill lämna ett formellt klagomål
+  handling_type: HUMAN
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_CLAIMS
+    incident_category: INC_COMPLAINT
+    cause_category: CAUSE_REVIEW_REQUIRED
+  routing_queue: CUSTOMER_SERVICE
+  urgency_rules:
+    priority: HIGH
+    triggers_handover: true
+  sensitivity: true
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: URGENT_ISSUE
+  display_name:
+    de: Dringender Notfall
+    it: Emergenza Urgente
+    pl: Pilne Zgłoszenie
+    nl: Dringend Probleem
+    es: Asunto Urgente
+    sv: Brådskande Ärende
+    en: Urgent Issue
+  description: Critical shortage, restaurant cannot open, emergency.
+  example_utterances:
+    de:
+    - Notfall! Wir haben gar kein Frittieröl mehr und öffnen in einer Stunde
+    it:
+    - Emergenza urgente, siamo senza olio
+    pl:
+    - Pilne! Nie mamy w ogóle oleju i zaraz otwieramy
+    nl:
+    - Noodgeval! We hebben geen frituurolie meer
+    es:
+    - ¡Urgente! Nos quedamos sin aceite
+    sv:
+    - Akut! Vi har slut på olja och öppnar snart
+  handling_type: HUMAN
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_GENERAL
+    incident_category: INC_URGENT
+    cause_category: CAUSE_REVIEW_REQUIRED
+  routing_queue: CUSTOMER_SERVICE
+  urgency_rules:
+    priority: URGENT
+    triggers_handover: true
+  sensitivity: true
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: REQUEST_HUMAN
+  display_name:
+    de: Mitarbeiter gewünscht
+    it: Richiesta Operatore
+    pl: Prośba o Konsultanta
+    nl: Medewerker Gevraagd
+    es: Solicitud de Agente
+    sv: Begäran om Handläggare
+    en: Request Human
+  description: Caller explicitly asks to speak with a human CS agent.
+  example_utterances:
+    de:
+    - Ich möchte mit einem Mitarbeiter sprechen
+    - Bitte verbinden Sie mich mit einem Menschen
+    it:
+    - Vorrei parlare con un operatore
+    pl:
+    - Chcę rozmawiać z konsultantem
+    nl:
+    - Ik wil een medewerker spreken
+    es:
+    - Quiero hablar con un agente
+    sv:
+    - Jag vill prata med en handläggare
+  handling_type: HUMAN
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_GENERAL
+    incident_category: INC_HUMAN_HANDOVER
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+- id: FAQ
+  display_name:
+    de: Allgemeine Frage (FAQ)
+    it: Domanda Generale (FAQ)
+    pl: Pytanie Ogólne (FAQ)
+    nl: Algemene Vraag (FAQ)
+    es: Pregunta General (FAQ)
+    sv: Allmän Fråga (FAQ)
+    en: Faq
+  description: General FAQ question answered only from approved market FAQ config.
+  example_utterances:
+    de:
+    - Wie sind Ihre Öffnungszeiten?
+    it:
+    - Quali sono gli orari del servizio clienti?
+    pl:
+    - Jakie są godziny pracy?
+    nl:
+    - Wat zijn de openingstijden?
+    es:
+    - ¿Cuál es el horario de atención?
+    sv:
+    - Vilka är era öppettider?
+  handling_type: INFO
+  required_slots: []
+  order_lookup_approved: false
+  category_mapping:
+    service_category: CS_GENERAL
+    incident_category: INC_INFO_QUERY
+    cause_category: CAUSE_CUSTOMER_REQ
+  routing_queue: CUSTOMER_SERVICE
+  sensitivity: false
+  enabled_markets:
+  - DE
+  - IT
+  - PL
+  - NL
+  - ES
+  - SE
+  - UK
+negative_examples:
+- What is the tracking number or proof of delivery?
+- Can you send me the CMR or customs documents / VAT invoice?
+- I need an insurance claim form
+- Please issue a return authorisation
+- What is your warehouse stock level or restock date?
+- Can you check batch number and expiry date?
+- Reset my portal account password
+- Switch to English please
+- Create a new restaurant customer account
+- Execute a refund or credit note now

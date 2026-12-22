@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+data/*.db-shm
+data/*.db-wal
+logs/
+frontend/node_modules/
+frontend/dist/
+backend/eval/reports/*.html
+backend/eval/reports/*.json
+backend/eval/reports/.tmp/
+.pytest_cache/
+htmlcov/
+.coverage
+synthetic-data/

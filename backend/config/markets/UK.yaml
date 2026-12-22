@@ -1,0 +1,48 @@
+market_code: "UK"
+language: "en"
+timezone: "Europe/London"
+service_hours:
+  mon: { open: "08:00", close: "18:00" }
+  tue: { open: "08:00", close: "18:00" }
+  wed: { open: "08:00", close: "18:00" }
+  thu: { open: "08:00", close: "18:00" }
+  fri: { open: "08:00", close: "18:00" }
+  sat: { open: "08:00", close: "13:00" }
+  sun: null
+holidays_file: "holidays/UK.yaml"
+ai_inbound_number: "+44 20 7946 0000"
+transfer_targets:
+  CUSTOMER_SERVICE: { queue_id: "UK_CS_MAIN", team_name: "Customer Service UK", phone_number: "+44 20 7946 0100" }
+  CLAIMS_QUALITY: { queue_id: "UK_CLAIMS", team_name: "Claims & Quality UK", phone_number: "+44 20 7946 0200" }
+  MASTER_DATA: { queue_id: "UK_MASTER_DATA", team_name: "Master Data UK", phone_number: "+44 20 7946 0300" }
+  FINANCE: { queue_id: "UK_FINANCE", team_name: "Finance UK", phone_number: "+44 20 7946 0400" }
+  TRANSPORT_DISPATCH: { queue_id: "UK_TRANSPORT", team_name: "Transport / Dispatch UK", phone_number: "+44 20 7946 0500" }
+enabled_intents:
+  - "ORDER_CHANGE"
+  - "ORDER_CANCELLATION"
+  - "MISSING_ITEM_CLAIM"
+  - "DELIVERY_DISCREPANCY_CLAIM"
+  - "DELIVERY_NOT_ARRIVED"
+  - "MASTER_DATA_CHANGE_REQUEST"
+  - "NEXT_DELIVERY_INFO"
+  - "ASSORTMENT_INFO"
+  - "BILLING_ENQUIRY"
+  - "EXISTING_REQUEST_STATUS"
+  - "QUALITY_FOOD_SAFETY"
+  - "COMPLAINT_DISPUTE"
+  - "URGENT_ISSUE"
+  - "REQUEST_HUMAN"
+  - "FAQ"
+opening_notice: "Welcome to HAVI Customer Service. You are speaking with an AI assistant. This conversation is recorded and transcribed to handle your request."
+read_sr_number: true
+identification: { max_attempts: 2, allowed_identifiers: ["sap_customer_number", "alias", "address"] }
+readback_max: 2
+duplicate_window_days: 3
+max_requests_per_call: 5
+sentiment_threshold: { consecutive_negative_turns: 2, strong_negative_score: -0.8 }
+inactivity_timeout_minutes: 5
+dummy_customer_id: "UK999999"
+retention_days_transcripts: 90
+audio_recording_enabled: false
+service_level_text: "within 4 business hours"
+allow_language_switch: false
