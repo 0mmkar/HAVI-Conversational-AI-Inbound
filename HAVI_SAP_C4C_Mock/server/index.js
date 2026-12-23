@@ -971,6 +971,20 @@ app.post('/api/cti/simulate-call', (req, res) => {
   res.status(201).json({ action: 'CREATED_NEW', ticket: newTicket });
 });
 
+app.post('/api/accounts/bulk', (req, res) => {
+  const items = Array.isArray(req.body?.accounts) ? req.body.accounts : [];
+  let added = 0;
+  for (const acc of items) {
+    if (!acc?.AccountID) continue;
+    if (!db.accounts.some((a) => a.AccountID === acc.AccountID)) {
+      db.accounts.push(acc);
+      added++;
+    }
+  }
+  saveDb();
+  res.status(201).json({ ok: true, added, total_accounts: db.accounts.length });
+});
+
 app.post('/api/reset-demo', (req, res) => {
   db = createInitialSeedData();
   saveDb();
