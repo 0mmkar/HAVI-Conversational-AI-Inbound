@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAVI × SAP C4C (Service Cloud) Mock Platform — Complete Guide & Simulation Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sap-navy: #354A5F;
+      --sap-dark: #22303E;
+      --sap-blue: #0A6ED1;
+      --sap-blue-light: #EBF4FD;
+      --sap-bg: #EFF4F9;
+      --sap-card: #FFFFFF;
+      --sap-border: #D9D9D9;
+      --sap-text: #32363A;
+      --sap-muted: #6A6D70;
+      --sap-green: #107E3E;
+      --sap-green-bg: #E5F3E8;
+      --sap-orange: #C65A00;
+      --sap-orange-bg: #FEF3E6;
+      --sap-red: #BB0000;
+      --sap-red-bg: #FDE8E8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--sap-bg);
+      color: var(--sap-text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Presenter Bar */
+    .topbar {
+      height: 52px;
+      background: var(--sap-navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+      border-bottom: 2px solid var(--sap-blue);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .sap-badge {
+      background: var(--sap-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .topbar-title { font-size: 14px; font-weight: 600; }
+    .topbar-sub { font-size: 11px; color: #B8C7D9; }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn-primary { background: var(--sap-blue); border-color: #7CC4FA; }
+    .btn-primary:hover { background: #0854A0; }
+
+    /* Progress Bar */
+    .progress-track { height: 4px; background: #CBD5E1; flex-shrink: 0; }
+    .progress-fill { height: 100%; background: var(--sap-blue); transition: width 0.25s ease; }
+
+    /* Main Deck Layout */
+    .deck-wrapper {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    /* Slide Index Sidebar */
+    .slide-nav {
+      width: 260px;
+      background: #2C3E50;
+      color: #D7E2EC;
+      overflow-y: auto;
+      padding: 12px 10px;
+      flex-shrink: 0;
+      border-right: 1px solid #1E293B;
+    }
+    .slide-nav.hidden { display: none; }
+    .nav-header {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #8FA4B8;
+      padding: 4px 8px 10px;
+      font-weight: 700;
+    }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 3px;
+      line-height: 1.35;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-item.active { background: var(--sap-blue); color: #fff; font-weight: 600; }
+    .nav-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      opacity: 0.75;
+      min-width: 20px;
+    }
+
+    /* Slide Stage */
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 36px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1160px;
+      background: var(--sap-card);
+      border: 1px solid var(--sap-border);
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(34, 48, 62, 0.08);
+      padding: 32px 36px;
+      animation: fadeIn 0.2s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Slide Typography & Elements */
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--sap-blue);
+      background: var(--sap-blue-light);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    h1.slide-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1E293B;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .slide-lead {
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 14px;
+    }
+    h2 { font-size: 16px; font-weight: 700; color: var(--sap-navy); margin: 16px 0 8px; }
+    h3 { font-size: 13.5px; font-weight: 700; color: #1E293B; margin-bottom: 6px; }
+    p, li { font-size: 13px; line-height: 1.55; color: #334155; }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 5px; }
+
+    /* Grid Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .slide-nav { display: none; }
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+    .card-white {
+      background: #FFFFFF;
+      border: 1px solid #D9D9D9;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .callout {
+      border-left: 4px solid var(--sap-blue);
+      background: var(--sap-blue-light);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    .callout-warn {
+      border-left: 4px solid #E9730C;
+      background: var(--sap-orange-bg);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    .callout-green {
+      border-left: 4px solid var(--sap-green);
+      background: var(--sap-green-bg);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+
+    /* Semantic Pills */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-blue { background: var(--sap-blue-light); color: #0854A0; border-color: #B5D6F6; }
+    .pill-green { background: var(--sap-green-bg); color: var(--sap-green); border-color: #B2DFC0; }
+    .pill-orange { background: var(--sap-orange-bg); color: var(--sap-orange); border-color: #F6D2A8; }
+    .pill-red { background: var(--sap-red-bg); color: var(--sap-red); border-color: #F5B8B8; }
+    .pill-gray { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    th {
+      background: #F1F5F9;
+      color: #475569;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 2px solid #CBD5E1;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+      color: #334155;
+    }
+    tr:hover td { background: #F8FAFC; }
+
+    /* Code Blocks */
+    pre.codebox {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    /* Flow Diagram Boxes */
+    .flow-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 170px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid var(--sap-blue);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sap-blue);
+    }
+
+    /* Mock UI Miniature */
+    .mini-shell {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #EFF4F9;
+    }
+    .mini-header {
+      background: #354A5F;
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-body { display: flex; min-height: 210px; }
+    .mini-rail {
+      width: 175px;
+      background: #2C3E50;
+      color: #CBD5E1;
+      padding: 10px 8px;
+      font-size: 11px;
+    }
+    .mini-rail div { padding: 5px 8px; border-radius: 4px; margin-bottom: 3px; }
+    .mini-rail .active { background: #0A6ED1; color: #fff; font-weight: 600; }
+    .mini-canvas { flex: 1; padding: 14px; }
+
+    /* Bottom Footer Nav */
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--sap-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 30;
+    }
+    .footer-btn {
+      padding: 7px 16px;
+      border-radius: 5px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .footer-btn:hover:not(:disabled) { background: #EFF4F9; border-color: var(--sap-blue); color: var(--sap-blue); }
+    .footer-btn.primary { background: var(--sap-blue); color: #fff; border-color: var(--sap-blue); }
+    .footer-btn.primary:hover:not(:disabled) { background: #0854A0; color: #fff; }
+    .footer-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .slide-counter { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--sap-muted); }
+
+    @media print {
+      .topbar, .slide-nav, .footer-nav, .progress-track { display: none !important; }
+      body { height: auto; overflow: visible; background: #fff; }
+      .stage { padding: 0; overflow: visible; display: block; }
+      .slide { display: block !important; box-shadow: none; border: 1px solid #ccc; margin-bottom: 24px; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" onclick="toggleSidebar()" title="Toggle Slide Index">☰ Index</button>
+      <span class="sap-badge">SAP C4C</span>
+      <div>
+        <div class="topbar-title">HAVI Service Cloud Mock — Complete Guide &amp; Simulation Playbook</div>
+        <div class="topbar-sub">Designed for Non-SAP Users &amp; AI Calling Agent POC Demos</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <a class="btn btn-primary" href="http://localhost:4000" target="_blank">🚀 Open Live Mock App (:4000)</a>
+      <button class="btn" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+
+  <div class="deck-wrapper">
+    <!-- Left Slide Index -->
+    <aside class="slide-nav" id="slideNav">
+      <div class="nav-header">Presentation Outline (14 Slides)</div>
+      <div id="navList"></div>
+    </aside>
+
+    <!-- Slide Stage -->
+    <main class="stage" id="stage">
+
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide active" data-title="Overview & Welcome">
+        <div class="slide-kicker">POC Architecture &amp; Training Deck</div>
+        <h1 class="slide-title">HAVI × SAP C4C (Service Cloud) Mock Platform</h1>
+        <p class="slide-lead">
+          A complete, beginner-friendly walkthrough of what SAP C4C is, why HAVI uses it to track every restaurant customer interaction, every UI screen &amp; attribute we built, and step-by-step instructions to simulate live AI phone calls &amp; API updates.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. What is SAP C4C?</h3>
+            <p>No SAP background required. Learn in plain English how SAP Cloud for Customer works as HAVI's central Service Request memory and team routing engine.</p>
+          </div>
+          <div class="card">
+            <h3>2. Complete UI + 54 Attributes</h3>
+            <p>Explore every work center, 8 ticket tabs (facets), 4-level categorization, HAVI cold-chain extensions (<code>Z_KUT</code>), and AI telemetry fields.</p>
+          </div>
+          <div class="card">
+            <h3>3. Live Simulation Playbook</h3>
+            <p>Run 1-click CTI phone call scenarios in the browser or connect your actual AI Calling Agent via live SAP OData APIs on <code>localhost:4000</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout-green" style="margin-top:20px;">
+          <strong>Live Application URL:</strong> Once started, open <a href="http://localhost:4000" target="_blank" style="color:#107E3E;font-weight:700;">http://localhost:4000</a> to interact with the SAP C4C Mock UI, and point your AI Calling Agent to <code class="mono">http://localhost:4000/sap/c4c/odata/v1/c4codataapi/ServiceRequestCollection</code>.
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="pill pill-blue">Keyboard Navigation: ← / → Arrows</span>
+          <span class="pill pill-green">Real Express + JSON DB Persistence</span>
+          <span class="pill pill-orange">Real-Time SSE Updates to UI</span>
+          <span class="pill pill-gray">Zero Corporate SAP License Needed</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WHAT IS SAP C4C IN PLAIN ENGLISH -->
+      <section class="slide" data-title="What is SAP C4C? (Plain English)">
+        <div class="slide-kicker">SAP Basics — Zero Jargon</div>
+        <h1 class="slide-title">What is SAP C4C? (Explained Without Jargon)</h1>
+        <p class="slide-lead">
+          <strong>SAP C4C (Cloud for Customer)</strong>—now also called <strong>SAP Service Cloud</strong>—is SAP's cloud customer service CRM. Think of it as the <em>"brain &amp; notebook"</em> where a company records every customer phone call, issue, order problem, and resolution.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Why HAVI Needs SAP C4C</h3>
+            <ul>
+              <li>HAVI sits between <strong>restaurant chains</strong> (McDonald's, Burger King, KFC, Starbucks, Chipotle) and <strong>upstream food/packaging suppliers</strong>.</li>
+              <li>To the restaurant store, <strong>suppliers don't exist</strong>—they only order from and call <strong>HAVI</strong>.</li>
+              <li>When a store manager calls about a missing beef case, warm milk, late truck, or new order, HAVI needs <strong>one permanent Service Request (SR)</strong> tracking the full history.</li>
+              <li>Your <strong>AI Voice Calling Agent</strong> sits at the front door: it answers the call, checks SAP C4C to see if an SR already exists, solves L1 issues itself, or routes complex issues to HAVI expert teams.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>SAP C4C Dictionary (Plain-English Translations)</h3>
+            <table>
+              <thead>
+                <tr><th>SAP C4C Term</th><th>What It Actually Means</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Service Request (SR) / Ticket</strong></td><td>A numbered case file (e.g. <code>SR-100482</code>) created for a customer call or issue.</td></tr>
+                <tr><td><strong>OWL (Object Work List)</strong></td><td>The main searchable table/queue listing all Tickets with filters.</td></tr>
+                <tr><td><strong>Facet (Tab)</strong></td><td>Sub-pages inside a Ticket (Overview, Timeline, Parties, Orders, SLA, Attachments, Audit).</td></tr>
+                <tr><td><strong>Quick Create</strong></td><td>A fast pop-up form to log a new Ticket in 15 seconds.</td></tr>
+                <tr><td><strong>CTI / Live Activity</strong></td><td>Phone integration that automatically pops open the caller's Store &amp; Tickets when the phone rings.</td></tr>
+                <tr><td><strong>OData API</strong></td><td>SAP's standard REST/JSON web API that your AI Calling Agent calls to Read/Create/Update SRs.</td></tr>
+                <tr><td><strong>Z_KUT Extension Fields</strong></td><td>Custom fields added specifically for HAVI (like Temperature Zone, Store #, AI Confidence).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: END-TO-END HAVI ARCHITECTURE -->
+      <section class="slide" data-title="HAVI End-to-End Flow">
+        <div class="slide-kicker">System Architecture</div>
+        <h1 class="slide-title">How Your AI Calling Agent &amp; SAP C4C Work Together</h1>
+        <p class="slide-lead">
+          Every incoming call from a restaurant follows a structured lifecycle: Caller Identification → Open SR Check → L1 AI Resolution or Expert Team Routing → Persistent Logging in SAP C4C.
+        </p>
+
+        <div class="flow-row">
+          <div class="flow-step">
+            <span class="pill pill-blue">Step 1</span>
+            <h3 style="margin-top:6px;">Store Calls HAVI</h3>
+            <p>Store manager calls from phone (ANI <code>+1-415-555-0118</code>) about a delivery, order, temp breach, or invoice.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <span class="pill pill-blue">Step 2</span>
+            <h3 style="margin-top:6px;">AI Agent Reads C4C</h3>
+            <p>AI Agent queries <code>ContactCollection</code> &amp; <code>ServiceRequestCollection</code> via OData to check for existing open SRs.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <span class="pill pill-green">Step 3A: In-Scope (L1)</span>
+            <h3 style="margin-top:6px;">AI Solves &amp; Closes</h3>
+            <p>ETA checks, new pre-cutoff orders, invoice copies, portal resets, or credits &lt;$250 are resolved &amp; logged as <strong>Completed (Z2)</strong>.</p>
+          </div>
+          <div class="flow-arrow">OR</div>
+          <div class="flow-step" style="border-top-color:#C65A00;">
+            <span class="pill pill-orange">Step 3B: Out-of-Scope</span>
+            <h3 style="margin-top:6px;">Routes to Expert Team</h3>
+            <p>Cold-chain excursions, post-cutoff orders, delays &gt;60m, or claims ≥$250 are created/updated &amp; routed with full AI handoff context.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="callout-warn" style="margin:0;">
+            <strong>Critical HAVI Rule — Upstream Supplier Masking:</strong><br/>
+            Restaurants only buy from HAVI. In our mock platform, <code>Z_SupplierVisibilityMasked = true</code> ensures customer-facing views show <em>"HAVI Fulfilled (Masked)"</em>, while internal HAVI Expert Teams can toggle to see the upstream supplier (e.g., <code>SUP-OSI-01 / OSI Group</code>).
+          </div>
+          <div class="callout" style="margin:0;">
+            <strong>Live Real-Time Sync (SSE):</strong><br/>
+            Whenever your AI Agent sends a <code>POST</code> or <code>PATCH</code> to the mock OData server, the SAP C4C UI immediately updates via Server-Sent Events and displays a live notification toast!
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: L1 SCOPE VS EXPERT TEAM ROUTING -->
+      <section class="slide" data-title="Scope & Expert Team Routing">
+        <div class="slide-kicker">Business Logic Implemented</div>
+        <h1 class="slide-title">L1 CS Scope vs. Domain Expert Team Routing</h1>
+        <p class="slide-lead">
+          We built an automatic SAP C4C determination engine (<code>server/catalogs.js</code> &amp; <code>server/index.js</code>) across 8 HAVI teams so every ticket automatically gets the right scope, priority, SLA, and specialist queue.
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <h2>8 HAVI Support Teams Configured</h2>
+            <table>
+              <thead>
+                <tr><th>Team ID</th><th>Team Name</th><th>Scope</th><th>SLA (Resp / Res)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">TEAM-L1-CS</td><td>HAVI Customer Service L1 (AI + Desk)</td><td><span class="pill pill-green">L1 In-Scope</span></td><td>5m / 120m</td></tr>
+                <tr><td class="mono">TEAM-COLD-QA</td><td>Cold Chain &amp; Food Safety QA</td><td><span class="pill pill-red">L3 Critical</span></td><td>15m / 180m</td></tr>
+                <tr><td class="mono">TEAM-SUPPLIER-QA</td><td>Supplier Quality &amp; Recall Mgmt</td><td><span class="pill pill-red">L3 Critical</span></td><td>15m / 240m</td></tr>
+                <tr><td class="mono">TEAM-LOGISTICS</td><td>Logistics &amp; Fleet Dispatch Tower</td><td><span class="pill pill-orange">L2 Expert</span></td><td>20m / 240m</td></tr>
+                <tr><td class="mono">TEAM-ORDER-ALLOC</td><td>Order Allocation &amp; Supply Planning</td><td><span class="pill pill-orange">L2 Expert</span></td><td>30m / 360m</td></tr>
+                <tr><td class="mono">TEAM-FIN-CLAIMS</td><td>Finance, Credits &amp; Claims Team</td><td><span class="pill pill-orange">L2 Expert</span></td><td>60m / 1440m</td></tr>
+                <tr><td class="mono">TEAM-IT-EDI</td><td>B2B EDI &amp; Portal Support</td><td><span class="pill pill-orange">L2 Expert</span></td><td>30m / 480m</td></tr>
+                <tr><td class="mono">TEAM-KEY-ACCOUNT</td><td>Restaurant Key Account Mgmt</td><td><span class="pill pill-orange">L2 Expert</span></td><td>60m / 1440m</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <h2>6 Automatic Routing Rules</h2>
+            <table>
+              <thead>
+                <tr><th>Rule</th><th>Trigger Condition</th><th>Outcome</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">RULE-01</td><td><code>Z_ColdChainExcursionFlag == true</code> or Category <code>COLD_CHN</code></td><td>Priority <strong>1 (Immediate)</strong> → <code>TEAM-COLD-QA</code></td></tr>
+                <tr><td class="mono">RULE-02</td><td>Minor short-ship &amp; <code>Z_FinancialImpactAmount &lt; 250</code></td><td><strong>L1 Auto-Credit</strong> → <code>TEAM-L1-CS</code></td></tr>
+                <tr><td class="mono">RULE-03</td><td>Claim / Price Dispute <code>&gt;= $250</code></td><td><strong>L2 Routed</strong> → <code>TEAM-FIN-CLAIMS</code></td></tr>
+                <tr><td class="mono">RULE-04</td><td><code>Z_OrderCutoffImpact == true</code> on Order Mgmt</td><td><strong>L2 Routed</strong> → <code>TEAM-ORDER-ALLOC</code></td></tr>
+                <tr><td class="mono">RULE-05</td><td>Late delivery &gt;60m, Missed drop, or Hotshot</td><td><strong>L2/L3 Routed</strong> → <code>TEAM-LOGISTICS</code></td></tr>
+                <tr><td class="mono">RULE-06</td><td>ETA check, new order, invoice copy, password reset, oil pickup</td><td><strong>L1 Self-Service</strong> → <code>TEAM-L1-CS</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: SAP FIORI SHELL ANATOMY -->
+      <section class="slide" data-title="SAP C4C UI Shell Anatomy">
+        <div class="slide-kicker">UI Walkthrough — Shell &amp; Navigation</div>
+        <h1 class="slide-title">How the SAP C4C User Interface Is Structured</h1>
+        <p class="slide-lead">
+          The UI replicates SAP's official <strong>Fiori Responsive UI (RUI)</strong> theme: deep Belize Navy top shell, collapsible left Work Center rail, global instant search, and clean white Fiori cards on a light slate canvas.
+        </p>
+
+        <div class="mini-shell">
+          <div class="mini-header">
+            <span>☰ &nbsp;<strong>SAP Cloud for Customer</strong> | HAVI Service Cloud · POC Mock</span>
+            <span>[ 🔍 Jump to SR-100482, Store ID... ] &nbsp;&nbsp; 🟢 Live OData Sync &nbsp; [+ Quick Create] &nbsp; [↺ Reset Demo]</span>
+          </div>
+          <div class="mini-body">
+            <div class="mini-rail">
+              <div style="font-size:9px;text-transform:uppercase;color:#8FA4B8;">Work Centers</div>
+              <div class="active">🏠 Home</div>
+              <div>📞 Agent Desktop (CTI)</div>
+              <div>🎫 Service → Tickets (6)</div>
+              <div>🏢 Customers &amp; Stores</div>
+              <div>📦 Orders &amp; Cold Chain</div>
+              <div>🔀 Expert Routing Rules</div>
+              <div>🖥 OData API &amp; Schema</div>
+            </div>
+            <div class="mini-canvas">
+              <div class="grid-3">
+                <div class="card-white">
+                  <strong>Global Shell Bar (Top)</strong>
+                  <p style="font-size:11.5px;margin-top:4px;">Jump directly to any Ticket ID (e.g. <code>SR-100482</code>), open Quick Create from anywhere, watch the Live OData Sync indicator, or click <strong>↺ Reset Demo</strong> before presenting.</p>
+                </div>
+                <div class="card-white">
+                  <strong>Work Center Rail (Left)</strong>
+                  <p style="font-size:11.5px;margin-top:4px;">Matches SAP C4C's left navigation: switch between Operations Cockpit, CTI Phone Simulator, Tickets Queue, Restaurant Accounts, Orders, Routing Rules, and API Explorer.</p>
+                </div>
+                <div class="card-white">
+                  <strong>Workspace Canvas (Center)</strong>
+                  <p style="font-size:11.5px;margin-top:4px;">Displays dense SAP enterprise tables, 40/60 responsive detail cards, semantic status pills (Green=OK, Orange=Warning, Red=Critical), and real-time toast alerts.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: HOME COCKPIT & TICKETS OWL -->
+      <section class="slide" data-title="Home Cockpit & Tickets OWL">
+        <div class="slide-kicker">UI Walkthrough — Queues &amp; Dashboards</div>
+        <h1 class="slide-title">Home Operations Cockpit &amp; Service → Tickets (OWL)</h1>
+        <p class="slide-lead">
+          Supervisors monitor overall AI Voice Agent performance from <strong>Home</strong>, and manage every individual Service Request from the <strong>Tickets Object Work List (OWL)</strong>.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Home Operations Cockpit Features</h3>
+            <ul>
+              <li><strong>5 Live KPI Tiles:</strong> Total Service Requests, AI Voice L1 In-Scope %, Expert Team Routed count, Critical / Cold Chain alerts, and OData API Call counter.</li>
+              <li><strong>Active Escalations Watchlist:</strong> Automatically surfaces Immediate/Urgent unresolved tickets (e.g., <code>SR-100482</code> chilled dairy at <code>9.4°C</code>) with SLA deadlines.</li>
+              <li><strong>Team Distribution Bars:</strong> Visual breakdown across all 8 HAVI teams color-coded by scope (L1 Green, L2 Blue, L3 Red).</li>
+              <li><strong>Live Integration Feed:</strong> Real-time scrolling log of every <code>GET</code>/<code>POST</code>/<code>PATCH</code> hit by the AI Calling Agent.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Tickets OWL (Object Work List) Features</h3>
+            <ul>
+              <li><strong>SAP Query Dropdown:</strong> Switch views between <em>All Service Requests</em>, <em>Open &amp; In Process</em>, <em>AI Agent Handled (L1 Scope)</em>, <em>Routed to Expert Teams</em>, <em>Cold Chain &amp; Critical</em>, and <em>Completed/Closed</em>.</li>
+              <li><strong>Multi-Facet Filter Bar:</strong> Instant search across Ticket ID, Subject, Store #, Brand, Order #, and Caller Phone (ANI), plus dropdown filters for Brand, Priority, and Support Team.</li>
+              <li><strong>Channel Icons:</strong> Instantly distinguish tickets created by 🤖 <em>Voice AI</em>, 📞 <em>Phone CTI</em>, or 🖥 <em>Manual UI</em>.</li>
+              <li><strong>Export CSV &amp; Quick Create:</strong> Download the filtered queue to Excel/CSV or create a ticket in one click.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: INSIDE A TICKET — THE 8 SAP C4C FACETS -->
+      <section class="slide" data-title="Inside a Ticket: 8 SAP Facets">
+        <div class="slide-kicker">Ticket Detail View</div>
+        <h1 class="slide-title">Inside a Ticket: Pinned Header &amp; 8 SAP C4C Facets (Tabs)</h1>
+        <p class="slide-lead">
+          Clicking any row opens the full SAP C4C Ticket Detail View with a pinned status/action header (including an <strong>OData Field Codes ON/OFF</strong> developer toggle) and 8 specialized tabs:
+        </p>
+
+        <div class="grid-4">
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 1</span>
+            <h3 style="margin-top:6px;">Overview</h3>
+            <p style="font-size:11.5px;">40/60 layout: General Info, 4-Level Catalog, Scope &amp; Expert Routing, HAVI Supply/Cold Chain <code>Z_KUT</code> fields, and AI Voice Telemetry.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 2</span>
+            <h3 style="margin-top:6px;">Interactions &amp; Timeline</h3>
+            <p style="font-size:11.5px;">Chronological feed of AI calls (with expandable speaker-by-speaker <strong>Voice Transcripts</strong>), emails, internal handoff memos + composer.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 3</span>
+            <h3 style="margin-top:6px;">Involved Parties</h3>
+            <p style="font-size:11.5px;">SAP <code>ServiceRequestParty</code> table: Account (Chain HQ), Ship-To Store, Caller Contact, Processor, and Support Team + Add Party form.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 4</span>
+            <h3 style="margin-top:6px;">Orders &amp; Cold Chain</h3>
+            <p style="font-size:11.5px;">Linked HAVI Order &amp; Truck Route, Temp gauges, SKU line items (ordered vs delivered vs short), plus <strong>Supplier Masking Toggle</strong>.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 5</span>
+            <h3 style="margin-top:6px;">SLA &amp; Milestones</h3>
+            <p style="font-size:11.5px;">Tracks <code>ServiceLevelObjectiveID</code> (e.g. <code>HAVI-GOLD-QSR-24X7</code>), Initial Response Due vs Actual, and Resolution Due progress bars.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 6</span>
+            <h3 style="margin-top:6px;">Related Transactions</h3>
+            <p style="font-size:11.5px;">Predecessor Orders/Deliveries + 1-click Follow-Up buttons: <em>+ Create Credit Memo</em>, <em>+ Trigger Hotshot Dispatch</em>, <em>+ Create QM Hold</em>.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 7</span>
+            <h3 style="margin-top:6px;">Attachments</h3>
+            <p style="font-size:11.5px;">Stores Call Audio (<code>.wav</code>), signed Proof of Delivery (<code>.pdf</code>), IoT Reefer Temp logs (<code>.csv</code>), and damaged crate photos.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-blue">Facet 8</span>
+            <h3 style="margin-top:6px;">Changes &amp; OData JSON</h3>
+            <p style="font-size:11.5px;">Field-by-field audit trail (Who changed what &amp; when) alongside the live SAP C4C OData JSON representation of the ticket.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: COMPLETE 54-ATTRIBUTE CATALOG -->
+      <section class="slide" data-title="All 54 Attributes Explained">
+        <div class="slide-kicker">Data Model — Nothing Missed</div>
+        <h1 class="slide-title">Complete Attribute Architecture (54 SAP + HAVI Fields)</h1>
+        <p class="slide-lead">
+          Per your requirement, we included every standard SAP C4C field plus comprehensive HAVI logistics, cold-chain, financial, and AI calling telemetry attributes—all inspectable in the app's <strong>Attribute Dictionary</strong>.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>SAP Standard Header &amp; Lifecycle (15)</h3>
+            <ul style="font-size:11.5px;">
+              <li><code>ObjectID</code> (UUID) &amp; <code>ID</code> (<code>SR-100xxx</code>)</li>
+              <li><code>Name</code> (Subject) &amp; <code>ExternalReferenceID</code> (Call UUID)</li>
+              <li><code>ProcessingTypeCode</code> (<code>SRRQ</code>, <code>ZORD</code>, <code>ZDEL</code>, <code>ZCLM</code>, <code>ZINV</code>, <code>ZREC</code>)</li>
+              <li><code>ServiceRequestClassificationCode</code> (Question/Problem/Request/Complaint)</li>
+              <li><code>DataOriginTypeCode</code> (<code>ZAI</code>, <code>4</code> CTI, <code>1</code> UI, <code>2</code> Email, <code>3</code> Portal)</li>
+              <li><code>ServicePriorityCode</code> (<code>1</code> Immediate, <code>2</code> Urgent, <code>3</code> Normal, <code>7</code> Low)</li>
+              <li><code>ServiceRequestLifeCycleStatusCode</code> (System <code>1</code>–<code>5</code>)</li>
+              <li><code>ServiceRequestUserLifeCycleStatusCode</code> (<code>Z1</code>–<code>Z8</code> — writable via API!)</li>
+              <li><code>EscalationStatusCode</code> (<code>1</code>–<code>3</code>)</li>
+              <li><code>BuyerPartyID</code>, <code>BuyerMainContactPartyID</code>, <code>ProcessorPartyID</code>, <code>ServiceSupportTeamPartyID</code></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>4-Level Catalog &amp; SLA + Child Nodes (14)</h3>
+            <ul style="font-size:11.5px;">
+              <li><code>ServiceIssueCategoryID</code> (L1 Domain: e.g. <code>COLD_CHN</code>, <code>ORD_MGMT</code>)</li>
+              <li><code>IncidentServiceIssueCategoryID</code> (L2 Issue: e.g. <code>TEMP_EXCUR</code>)</li>
+              <li><code>ObjectServiceIssueCategoryID</code> (L3 Item: e.g. <code>FROZEN_BEEF</code>)</li>
+              <li><code>CauseServiceIssueCategoryID</code> (L4 Root Cause: e.g. <code>REEFER_FAIL</code>)</li>
+              <li><code>ActivityServiceIssueCategoryID</code> (Resolution: e.g. <code>AUTO_CREDIT_ISSUED</code>)</li>
+              <li><code>CreationDateTime</code>, <code>InitialResponseDueDateTime</code>, <code>ResolutionDueDateTime</code>, <code>ServiceLevelObjectiveID</code></li>
+              <li><strong>Collections:</strong> <code>ServiceRequestTextCollection</code>, <code>ServiceRequestParty</code>, <code>ServiceRequestItem</code>, <code>ServiceRequestAttachmentFolder</code>, <code>BusinessTransactionDocumentReference</code></li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-color:#F6D2A8; background:#FFFBF5;">
+            <h3>HAVI Supply Chain &amp; AI Telemetry (25 <code>Z_KUT</code>)</h3>
+            <ul style="font-size:11.5px;">
+              <li><strong>Routing:</strong> <code>Z_ScopeClassification</code>, <code>Z_RoutingReason</code></li>
+              <li><strong>Store &amp; DC:</strong> <code>Z_RestaurantBrand</code>, <code>Z_StoreNumber</code>, <code>Z_DeliveryCenterID</code></li>
+              <li><strong>Order &amp; Fleet:</strong> <code>Z_RelatedOrderID</code>, <code>Z_DeliveryNumber</code>, <code>Z_ShipmentRouteID</code></li>
+              <li><strong>Cold Chain:</strong> <code>Z_TemperatureZone</code>, <code>Z_ColdChainExcursionFlag</code>, <code>Z_RecordedTempC</code></li>
+              <li><strong>Finance &amp; Masking:</strong> <code>Z_OrderCutoffImpact</code>, <code>Z_FinancialImpactAmount</code>, <code>Z_CurrencyCode</code>, <code>Z_CreditMemoRequired</code>, <code>Z_CreditMemoNumber</code>, <code>Z_SupplierVisibilityMasked</code>, <code>Z_InternalSupplierRef</code></li>
+              <li><strong>Voice AI:</strong> <code>Z_AICallSessionID</code>, <code>Z_CallerANI</code>, <code>Z_CallDurationSec</code>, <code>Z_DetectedIntent</code>, <code>Z_AIConfidenceScore</code>, <code>Z_AIResolutionStatus</code>, <code>Z_CustomerSentiment</code>, <code>Z_NextBestAction</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CUSTOMERS, STORES & ORDERS -->
+      <section class="slide" data-title="Customers, Stores & Orders">
+        <div class="slide-kicker">Master Data &amp; ERP Reference</div>
+        <h1 class="slide-title">Customers &amp; Stores + Orders &amp; Cold Chain Telemetry</h1>
+        <p class="slide-lead">
+          To make your POC realistic, the platform includes 5 seeded Restaurant Chain Accounts, 6 individual Store Locations with real delivery windows &amp; order cutoffs, and 5 multi-temperature HAVI Orders.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Seeded Restaurant Accounts &amp; Stores</h3>
+            <table>
+              <thead>
+                <tr><th>Brand / Store ID</th><th>Contact &amp; ANI Phone</th><th>Window / Cutoff</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>McDonald's</strong> <code>MCD-NY-0412</code></td><td>Carlos Rivera · <code>+1-212-555-0182</code></td><td>03:00–05:00 EST / 14:00</td></tr>
+                <tr><td><strong>McDonald's</strong> <code>MCD-NJ-0189</code></td><td>Maya Lin · <code>+1-201-555-0139</code></td><td>02:30–04:30 EST / 14:00</td></tr>
+                <tr><td><strong>Burger King</strong> <code>BK-IL-0884</code></td><td>Derek Washington · <code>+1-312-555-0194</code></td><td>04:00–06:00 CST / 13:30</td></tr>
+                <tr><td><strong>KFC</strong> <code>KFC-GA-0305</code></td><td>Tanya Brooks · <code>+1-404-555-0166</code></td><td>05:00–07:00 EST / 15:00</td></tr>
+                <tr><td><strong>Starbucks</strong> <code>SBUX-CA-1142</code></td><td>Liam O'Connor · <code>+1-415-555-0118</code></td><td>01:00–03:30 PST / 12:00</td></tr>
+                <tr><td><strong>Chipotle</strong> <code>CHIP-TX-0519</code></td><td>Sofia Mendoza · <code>+1-214-555-0147</code></td><td>03:30–05:30 CST / 13:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Orders &amp; Cold Chain Telemetry (<code>Orders &amp; Cold Chain</code> Tab)</h3>
+            <ul>
+              <li><strong>Three-Temperature Distribution:</strong> Every order item tracks whether it is <strong>Frozen (-18°C)</strong>, <strong>Chilled (2–4°C)</strong>, or <strong>Ambient (15–25°C)</strong>.</li>
+              <li><strong>Pre-Built Exception Scenarios:</strong>
+                <ul>
+                  <li><code>ORD-884920</code> (McDonald's): Delivered with -2 cases Beef shortage.</li>
+                  <li><code>ORD-885011</code> (Starbucks): Rejected at dock — Chilled avg <code>9.4°C</code> breach!</li>
+                  <li><code>ORD-885104</code> (Burger King): Truck <code>RT-MW-22</code> delayed +85m on I-90.</li>
+                  <li><code>ORD-885199</code> (KFC) &amp; <code>ORD-885240</code> (Chipotle): Upcoming scheduled trucks.</li>
+                </ul>
+              </li>
+              <li><strong>Supplier Masking Button:</strong> Toggle between <em>Customer View (Supplier Hidden)</em> and <em>Internal Expert View (OSI Group, Cargill, Lamb Weston, Taylor Farms, Dairy Farmers)</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: AGENT DESKTOP CTI SIMULATOR -->
+      <section class="slide" data-title="Agent Desktop (CTI Simulator)">
+        <div class="slide-kicker">Interactive Call Simulator</div>
+        <h1 class="slide-title">Agent Desktop: Live Activity &amp; CTI Screen-Pop Simulator</h1>
+        <p class="slide-lead">
+          In real SAP Service Cloud, when a phone call arrives, the <strong>Agent Desktop</strong> automatically matches the caller's phone number and pops open their account, orders, and tickets. Our simulator lets you demonstrate this with 1 click!
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-blue">Left Pane</span>
+            <h3 style="margin-top:6px;">CTI Softphone &amp; Scenarios</h3>
+            <p>Trigger 4 realistic voice AI call flows:</p>
+            <ul style="font-size:12px;margin-top:6px;">
+              <li><strong>Scenario 1:</strong> L1 Delivery ETA Check (KFC) — AI auto-resolves &amp; closes SR.</li>
+              <li><strong>Scenario 2:</strong> L3 Cold Chain Excursion (BK <code>-4.2°C</code>) — Immediate QA escalation.</li>
+              <li><strong>Scenario 3:</strong> L2 Pricing Dispute (<code>$640</code>) — Routed to Finance &amp; Claims.</li>
+              <li><strong>Scenario 4:</strong> Repeat call updating an existing open SR!</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill pill-green">Center Pane</span>
+            <h3 style="margin-top:6px;">Caller Screen-Pop Hub</h3>
+            <p>Displays the matched Restaurant Store's:</p>
+            <ul style="font-size:12px;margin-top:6px;">
+              <li>Primary Contact &amp; Caller Phone (ANI)</li>
+              <li>Delivery Window &amp; Daily Cutoff Time</li>
+              <li>Recent Store Orders &amp; Delivery Status</li>
+              <li>Store's Past &amp; Open Service Requests</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill pill-orange">Right Pane</span>
+            <h3 style="margin-top:6px;">Live C4C SR Output</h3>
+            <p>Shows the newly created or updated Service Request immediately with:</p>
+            <ul style="font-size:12px;margin-top:6px;">
+              <li>Generated <code>SR-100xxx</code> ID &amp; Status pills</li>
+              <li>Detected AI Intent &amp; Confidence %</li>
+              <li>Routing Rationale &amp; Target Expert Team</li>
+              <li>Full captured Voice Transcript + button to open the full ticket!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: ODATA API EXPLORER -->
+      <section class="slide" data-title="OData API Playground">
+        <div class="slide-kicker">AI Agent Integration</div>
+        <h1 class="slide-title">Connecting Your AI Calling Agent via SAP OData API</h1>
+        <p class="slide-lead">
+          Your Python/Node AI Voice Agent can talk to this mock platform using the exact same OData v1 URL patterns and JSON payload structure as a real enterprise SAP C4C tenant.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Supported SAP C4C OData Endpoints</h3>
+            <table>
+              <thead><tr><th>Operation</th><th>Method &amp; Path</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Metadata XML</strong></td><td class="mono" style="font-size:11px;">GET /sap/c4c/odata/v1/c4codataapi/$metadata</td></tr>
+                <tr><td><strong>Search / Filter SRs</strong></td><td class="mono" style="font-size:11px;">GET .../ServiceRequestCollection?$filter=Z_StoreNumber eq 'MCD-NY-0412'</td></tr>
+                <tr><td><strong>Read Single SR</strong></td><td class="mono" style="font-size:11px;">GET .../ServiceRequestCollection('SR-100482')</td></tr>
+                <tr><td><strong>Create New SR</strong></td><td class="mono" style="font-size:11px;">POST .../ServiceRequestCollection</td></tr>
+                <tr><td><strong>Update SR Status/Fields</strong></td><td class="mono" style="font-size:11px;">PATCH .../ServiceRequestCollection('SR-100482')</td></tr>
+                <tr><td><strong>Append Call Transcript</strong></td><td class="mono" style="font-size:11px;">POST .../ServiceRequestCollection('SR-100482')/ServiceRequestTextCollection</td></tr>
+                <tr><td><strong>Lookup Caller / Store</strong></td><td class="mono" style="font-size:11px;">GET .../ContactCollection &amp; AccountCollection</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Built-In API Playground Features</h3>
+            <ul>
+              <li>Inside <strong>OData API &amp; Schema</strong> in the left sidebar, you don't even need Postman!</li>
+              <li>Click one of the presets (<em>POST Create SR</em>, <em>GET Filter by Store</em>, <em>GET Read SR-100482</em>, <em>PATCH Update SR</em>, <em>GET $metadata</em>) and click <strong>Send</strong>.</li>
+              <li>Inspect the HTTP status code and live JSON response right on screen.</li>
+              <li>Click <strong>Copy cURL</strong> to grab a ready-to-run command for your AI Calling Agent code.</li>
+              <li>Switch to <strong>Attribute Dictionary (54)</strong> or <strong>Live Request Logs</strong> to audit every API call.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: SIMULATION PLAYBOOK PART 1 (UI) -->
+      <section class="slide" data-title="How to Simulate (Part 1: UI)">
+        <div class="slide-kicker">Hands-On Step-by-Step Guide</div>
+        <h1 class="slide-title">How to Simulate Everything in the UI (Step-by-Step)</h1>
+        <p class="slide-lead">
+          Once the application is running at <a href="http://localhost:4000" target="_blank">http://localhost:4000</a>, follow these 5 guided exercises to experience every feature:
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Exercise 1: Simulate an AI Voice Call (2 mins)</h3>
+            <ol style="padding-left:18px;font-size:12.5px;">
+              <li>Click <strong>Agent Desktop (CTI)</strong> in the left sidebar.</li>
+              <li>Click <strong>Scenario 2: L3 Cold Chain Excursion</strong>.</li>
+              <li>Watch the Center Screen-Pop switch to Burger King <code>BK-IL-0884</code> and the Right Pane create a new <code>Immediate</code> ticket routed to <code>TEAM-COLD-QA</code>.</li>
+              <li>Click <strong>Open Full Ticket SR-100487 in SAP C4C</strong> to inspect all 8 tabs and the captured AI voice transcript!</li>
+            </ol>
+
+            <h3 style="margin-top:14px;">Exercise 2: Simulate a Repeat Caller Updating an SR</h3>
+            <ol style="padding-left:18px;font-size:12.5px;">
+              <li>On <strong>Agent Desktop (CTI)</strong>, scroll to <em>Scenario 4: Update Existing SR</em>.</li>
+              <li>Pick <code>SR-100482</code> and click <strong>Update SR</strong>.</li>
+              <li>Open <code>SR-100482</code> → click <strong>Interactions &amp; Timeline</strong> to see the new follow-up call appended at the top!</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>Exercise 3: Explore Supplier Masking &amp; Follow-Ups</h3>
+            <ol style="padding-left:18px;font-size:12.5px;">
+              <li>Go to <strong>Service → Tickets</strong> and open <code>SR-100481</code> (McDonald's short shipment).</li>
+              <li>Notice the <strong>OData Field Codes: ON</strong> toggle in the header—click it to compare Business Labels vs Technical SAP Field Names.</li>
+              <li>Click the <strong>Orders &amp; Cold Chain</strong> tab and toggle <em>Internal HAVI View</em> vs <em>Customer-Facing View (Suppliers Masked)</em>.</li>
+              <li>Click <strong>Related Transactions</strong> → click <strong>+ Trigger Hotshot Dispatch</strong> to generate a follow-up document!</li>
+            </ol>
+
+            <h3 style="margin-top:14px;">Exercise 4: Manual Quick Create</h3>
+            <ol style="padding-left:18px;font-size:12.5px;">
+              <li>Click <strong>+ Quick Create</strong> in the top navy bar.</li>
+              <li>Select Brand, Store, Category (try <code>Cold Chain</code> or <code>Order Mgmt</code>) and watch the live <em>Routing Preview</em> update before saving.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: SIMULATION PLAYBOOK PART 2 (EXTERNAL AI AGENT API) -->
+      <section class="slide" data-title="How to Simulate (Part 2: API)">
+        <div class="slide-kicker">Developer &amp; AI Agent Testing</div>
+        <h1 class="slide-title">Simulating Live Calls from Your AI Agent (cURL / Python)</h1>
+        <p class="slide-lead">
+          Keep <strong>http://localhost:4000</strong> open in your browser, then run these commands from your AI Calling Agent or terminal—watch the browser pop a live toast and update the Tickets table automatically!
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <h3>1. Lookup Open Tickets for a Store (READ)</h3>
+            <pre class="codebox">curl "http://localhost:4000/sap/c4c/odata/v1/c4codataapi/ServiceRequestCollection?\$filter=Z_StoreNumber%20eq%20'MCD-NY-0412'"</pre>
+
+            <h3 style="margin-top:14px;">2. Create New Service Request from AI Call (CREATE)</h3>
+            <pre class="codebox">curl -X POST "http://localhost:4000/sap/c4c/odata/v1/c4codataapi/ServiceRequestCollection" \
+  -H "Content-Type: application/json" \
+  -H "x-caller-agent: HAVI-Voice-AI-Agent" \
+  -d '{
+    "Name": "Missing 4 cases frozen fries on BK-IL-0884",
+    "ProcessingTypeCode": "ZCLM",
+    "ServicePriorityCode": "2",
+    "BuyerPartyID": "ACC-BK-MID",
+    "Z_StoreNumber": "BK-IL-0884",
+    "ServiceIssueCategoryID": "QUAL_CLM",
+    "IncidentServiceIssueCategoryID": "SHORT_SHIP_HIGH",
+    "Z_FinancialImpactAmount": 320,
+    "Z_DetectedIntent": "report_short_shipment",
+    "Z_AIConfidenceScore": 96
+  }'</pre>
+          </div>
+
+          <div>
+            <h3>3. Update Existing Ticket &amp; Add Call Note (UPDATE)</h3>
+            <pre class="codebox">curl -X PATCH "http://localhost:4000/sap/c4c/odata/v1/c4codataapi/ServiceRequestCollection('SR-100483')" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ServiceRequestUserLifeCycleStatusCode": "Z7",
+    "NewInteractionText": "AI Agent confirmed truck arrived at BK-IL-0884. Store satisfied."
+  }'</pre>
+
+            <h3 style="margin-top:14px;">4. Python Snippet for Your AI Voice Agent</h3>
+            <pre class="codebox">import requests
+
+BASE = "http://localhost:4000/sap/c4c/odata/v1/c4codataapi"
+r = requests.post(f"{BASE}/ServiceRequestCollection", json={
+    "Name": "Urgent UCO oil tank pickup for KFC #0305",
+    "BuyerPartyID": "ACC-KFC-SO",
+    "Z_StoreNumber": "KFC-GA-0305",
+    "ServiceIssueCategoryID": "RECYCLE",
+    "IncidentServiceIssueCategoryID": "OIL_PICKUP",
+    "Z_DetectedIntent": "schedule_oil_pickup",
+    "Z_AIConfidenceScore": 98
+})
+print("Created Ticket:", r.json()["d"]["results"]["ID"])</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: 5-MINUTE POC DEMO SCRIPT -->
+      <section class="slide" data-title="5-Minute POC Demo Script">
+        <div class="slide-kicker">Stakeholder Presentation Flow</div>
+        <h1 class="slide-title">Your 5-Minute Live POC Demo Script</h1>
+        <p class="slide-lead">
+          Use this exact sequence when presenting the AI Calling Agent + SAP C4C integration to stakeholders:
+        </p>
+
+        <div class="card-white">
+          <table>
+            <thead>
+              <tr><th style="width:90px;">Minute</th><th style="width:220px;">Screen to Show</th><th>What to Click &amp; Say</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>0:00 – 0:45</strong></td>
+                <td><strong>↺ Reset Demo → Home</strong></td>
+                <td>Click the Reset icon in the top bar for a clean slate. Show the KPI tiles: <em>"Here is our SAP C4C cockpit tracking L1 AI self-service vs. expert team escalations in real time."</em></td>
+              </tr>
+              <tr>
+                <td><strong>0:45 – 1:45</strong></td>
+                <td><strong>Agent Desktop (CTI)</strong></td>
+                <td>Trigger <strong>Scenario 1 (L1 ETA Check)</strong>. Show how the AI Voice Agent identifies KFC #0305, answers the delivery ETA, and logs a completed SR automatically with zero human effort.</td>
+              </tr>
+              <tr>
+                <td><strong>1:45 – 3:00</strong></td>
+                <td><strong>Agent Desktop → Ticket Detail</strong></td>
+                <td>Trigger <strong>Scenario 2 (Cold Chain Excursion)</strong>. Open the newly created ticket and show the <strong>Overview</strong> (priority auto-bumped to Immediate, routed to Cold Chain QA) + <strong>Voice Transcript</strong> in Interactions.</td>
+              </tr>
+              <tr>
+                <td><strong>3:00 – 4:00</strong></td>
+                <td><strong>Orders &amp; Cold Chain Tab</strong></td>
+                <td>Toggle <strong>Customer-Facing vs Internal View</strong> to highlight that restaurant stores only see HAVI, while HAVI QA/Finance teams see upstream supplier &amp; lot details.</td>
+              </tr>
+              <tr>
+                <td><strong>4:00 – 5:00</strong></td>
+                <td><strong>OData API &amp; Schema</strong></td>
+                <td>Run a live <code>POST</code> or <code>PATCH</code> in the OData Playground (or from your actual AI Voice Agent) and show the SAP C4C UI toast + 54 documented attributes ready for production SAP integration.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-green" style="margin-top:16px;">
+          <strong>Ready to Demo!</strong> Open the live app now at <a href="http://localhost:4000" target="_blank" style="color:#107E3E;font-weight:700;">http://localhost:4000</a>.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bottom Slide Controls -->
+  <footer class="footer-nav">
+    <button class="footer-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+    <div class="slide-counter" id="slideCounter">Slide 1 / 14</div>
+    <button class="footer-btn primary" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navList = document.getElementById('navList');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const stage = document.getElementById('stage');
+    let current = 0;
+
+    // Build Left Navigation
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-item' + (idx === 0 ? ' active' : '');
+      btn.innerHTML = `<span class="nav-num">${String(idx + 1).padStart(2, '0')}</span><span>${s.dataset.title || 'Slide ' + (idx + 1)}</span>`;
+      btn.onclick = () => goToSlide(idx);
+      navList.appendChild(btn);
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      navList.children[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      navList.children[current].classList.add('active');
+      stage.scrollTop = 0;
+
+      const pct = ((current + 1) / slides.length) * 100;
+      progressBar.style.width = pct + '%';
+      slideCounter.textContent = `Slide ${current + 1} / ${slides.length} — ${slides[current].dataset.title}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function changeSlide(delta) {
+      goToSlide(current + delta);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('slideNav').classList.toggle('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      }
+    });
+
+    goToSlide(0);
+  </script>
+</body>
+</html>

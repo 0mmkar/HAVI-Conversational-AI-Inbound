@@ -22,8 +22,8 @@ export function App() {
           <button className={tab === 'dashboard' ? 'active' : ''} onClick={() => setTab('dashboard')}>Dashboard</button>
           <button className={tab === 'outbox' ? 'active' : ''} onClick={() => setTab('outbox')}>Outbox &amp; Purge</button>
           <button className={tab === 'config' ? 'active' : ''} onClick={() => setTab('config')}>Config</button>
-          <a href="http://127.0.0.1:8001/ui" target="_blank" rel="noreferrer" style={{ color: '#93c5fd', fontSize: 13, padding: '6px 10px' }}>
-            Mock C4C ↗
+          <a href="http://127.0.0.1:4000" target="_blank" rel="noreferrer" style={{ color: '#93c5fd', fontSize: 13, padding: '6px 10px' }}>
+            SAP C4C (Fiori) ↗
           </a>
         </nav>
       </header>

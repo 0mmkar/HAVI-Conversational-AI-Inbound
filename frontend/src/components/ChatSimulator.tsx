@@ -288,12 +288,12 @@ export const ChatSimulator: React.FC<Props> = ({ adminToken }) => {
               <strong>SRs Created / Updated:</strong>
               <div style={{ marginTop: 4 }}>
                 {(debug.created_sr_ids || []).map((id: string) => (
-                  <a key={id} href={`http://127.0.0.1:8001/ui`} target="_blank" rel="noreferrer" className="badge" style={{ marginRight: 4 }}>
+                  <a key={id} href={`http://127.0.0.1:4000`} target="_blank" rel="noreferrer" className="badge" style={{ marginRight: 4 }}>
                     SR #{id} ↗
                   </a>
                 ))}
                 {(debug.updated_sr_ids || []).map((id: string) => (
-                  <a key={id} href={`http://127.0.0.1:8001/ui`} target="_blank" rel="noreferrer" className="badge" style={{ marginRight: 4, background: '#fef3c7', color: '#92400e' }}>
+                  <a key={id} href={`http://127.0.0.1:4000`} target="_blank" rel="noreferrer" className="badge" style={{ marginRight: 4, background: '#fef3c7', color: '#92400e' }}>
                     Updated #{id} ↗
                   </a>
                 ))}

@@ -31,6 +31,7 @@ class Settings(BaseSettings):
 
     mock_c4c_url: str = "http://127.0.0.1:8001"
     mock_c4c_port: int = 8001
+    c4c_mode: Literal["mock", "odata"] = "mock"
 
     backend_port: int = 8000
     frontend_port: int = 5173

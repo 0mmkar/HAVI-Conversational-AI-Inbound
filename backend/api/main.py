@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from backend.adapters.c4c import MockC4CAdapter
+from backend.adapters.c4c import MockC4CAdapter, ODataC4CAdapter
 from backend.adapters.channel import ChannelTurnOutput, TextChannelAdapter
 from backend.adapters.clock import SimulatedClock, SystemClock
 from backend.adapters.events import LocalEventPublisher
@@ -97,7 +97,7 @@ def create_app() -> FastAPI:
     configure_logging(redactor)
 
     events = LocalEventPublisher(rt_sf, redactor)
-    c4c = MockC4CAdapter()
+    c4c = ODataC4CAdapter() if settings.c4c_mode == "odata" else MockC4CAdapter()
     handover = LocalHandoverAdapter(rt_sf)
     transcripts = TranscriptStore(rt_sf)
     sessions = SessionRepo(rt_sf)

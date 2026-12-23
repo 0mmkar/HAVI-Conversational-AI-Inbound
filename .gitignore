@@ -15,3 +15,6 @@ backend/eval/reports/.tmp/
 htmlcov/
 .coverage
 synthetic-data/
+HAVI_SAP_C4C_Mock/node_modules/
+HAVI_SAP_C4C_Mock/dist/
+HAVI_SAP_C4C_Mock/server/data/
